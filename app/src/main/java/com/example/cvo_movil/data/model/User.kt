@@ -8,5 +8,11 @@ data class User(
     val role: String?,
     val phone: String?,
     val address: String?,
+    val active: Boolean,
+    val gender: String?,
+    val birth_date: String?,
+    val age: Int?,
+    val profile_photo: String?,
+    val created_at: String?,
 
 )

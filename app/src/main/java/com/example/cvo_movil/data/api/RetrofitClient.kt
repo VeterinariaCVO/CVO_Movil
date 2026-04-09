@@ -1,6 +1,10 @@
 package com.example.cvo_movil.data.api
 
 import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
 
@@ -24,4 +28,16 @@ object RetrofitClient {
                 .build()
             cadena.proceed(peticion)
         }
+
+
+
+    // Instancia de la API lista para usar practicamente es el const ApiUseFetch = createFetch({
+    val api: CvoApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl(URL_BASE)
+            .client(clienteHttp)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(CvoApiService::class.java)
+    }
 }
