@@ -6,55 +6,71 @@ plugins {
 
 android {
     namespace = "com.example.cvo_movil"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.cvo_movil"
-        minSdk = 31
-        targetSdk = 36
+        minSdk = 26
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     kotlinOptions {
         jvmTarget = "11"
     }
+
     buildFeatures {
         compose = true
     }
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.compose.material3)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    debugImplementation(libs.androidx.compose.ui.tooling)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    val composeBom = platform("androidx.compose:compose-bom:2024.04.01")
+    implementation(composeBom)
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.activity:activity-compose:1.9.0")
+
+    // dependencias de Navigation es como el vue-router
+    implementation("androidx.navigation:navigation-compose:2.7.7")
+
+    // dependencias de ViewModel es como el Pinia de vue
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+
+    // dependencias de Retrofit es el ApiUseFetch del proyecto Vue en este caso Retrofit hace las peticiones al backend y el  Gson convierte el JSON a objetos Kotlin automáticamente.
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // OkHttp
+    //  dependencias de OkHttp es el motor debajo de Retrofit — como el fetch nativo del browser practicamente el interceptor es como tener el Network tab de DevTools en Logcat.
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    // dependencias de Coil (imágenes) carga imágenes desde URLs de forma asíncrona y lo usaremos para mostrar fotos de mascotas y perfileses lo mismo que poner <img :src="url"> en Vue pero para Android.
+    implementation("io.coil-kt:coil-compose:2.6.0")
+
+    // dependencias de SharedPreferences para mayor seguridad pero en este caso no la vamos a usar
+    //implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+    //  dependencias de Coroutines aqui permite hacer operaciones asíncronas sin bloquear la UI es lo mismo a async/await de JavaScript
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
+
+    implementation("androidx.core:core-ktx:1.13.0")
+    testImplementation("junit:junit:4.13.2")
+    debugImplementation("androidx.compose.ui:ui-tooling")
 }
