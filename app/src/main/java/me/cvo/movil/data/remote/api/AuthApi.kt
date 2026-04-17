@@ -27,4 +27,5 @@ interface AuthApi {
 
     @GET("me")
     suspend fun me(): Response<ApiResponseDto<UserDto>>
+
 }

@@ -1,4 +1,5 @@
 package me.cvo.movil.navigation
+
 object AppDestinations {
     const val SPLASH = "splash"
     const val LOGIN = "login"

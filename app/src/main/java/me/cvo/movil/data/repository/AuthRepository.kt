@@ -40,21 +40,21 @@ class AuthRepository(
                     name = name,
                     email = email,
                     password = password,
-                    password_confirmation = passwordConfirmation,
+                    // SOLUCIÓN: Usamos el nombre de parámetro correcto del DTO
+                    passwordConfirmation = passwordConfirmation,
                     phone = phone,
                     address = address
                 )
             )
-
             val body = response.body()
-
             if (response.isSuccessful && body?.success == true) {
-                Result.success(body.message)
+                // El operador ?: asegura que siempre devuelvas un String, cumpliendo con Result<String>
+                Result.success(body.message ?: "Registro completado con éxito")
             } else {
-                Result.failure(Exception(body?.message ?: "No se pudo registrar"))
+                Result.failure(Exception(body?.message ?: "Error en el registro"))
             }
         } catch (e: Exception) {
-            Result.failure(Exception("Error de red: ${e.message}"))
+            Result.failure(e)
         }
     }
 
